@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SubSweep — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body class="app">
+
+  <nav class="navbar">
+    <span class="logo">SubSweep</span>
+    <a href="/logout" class="btn btn-ghost btn-sm">Disconnect Gmail</a>
+  </nav>
+
+  <main class="dashboard">
+
+    <!-- Scan prompt -->
+    <div id="scan-prompt" class="scan-prompt">
+      <h2>Ready to scan your inbox</h2>
+      <p>We'll check up to 500 recent emails for active subscriptions and billing notices.</p>
+      <button id="scan-btn" class="btn btn-primary btn-large" onclick="startScan()">
+        Start Scan
+      </button>
+    </div>
+
+    <!-- Loading state -->
+    <div id="scan-loading" class="scan-loading hidden">
+      <div class="spinner"></div>
+      <h2>Scanning your inbox…</h2>
+      <p id="scan-status">Fetching emails, this may take 15–30 seconds.</p>
+    </div>
+
+    <!-- Results -->
+    <div id="results" class="hidden">
+      <div class="results-header">
+        <div>
+          <h2>Your Subscriptions</h2>
+          <p id="results-summary" class="results-summary"></p>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="startScan()">Rescan</button>
+      </div>
+
+      <div class="filter-bar">
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="Search by name or domain…"
+          oninput="filterSubscriptions()"
+        />
+        <div class="filter-tabs">
+          <button class="filter-tab active" onclick="setFilter('all', this)">All</button>
+          <button class="filter-tab" onclick="setFilter('one_click', this)">One-click</button>
+          <button class="filter-tab" onclick="setFilter('pending', this)">Pending</button>
+        </div>
+      </div>
+
+      <div id="subscription-list" class="subscription-list"></div>
+    </div>
+
+  </main>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
